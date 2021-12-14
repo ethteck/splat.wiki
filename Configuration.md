@@ -1,5 +1,3 @@
-# Configuration
-
 Splat has various options for configuration, all of which are listed under the `options` section of the yaml file.
 
 ### asset_path
