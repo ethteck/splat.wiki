@@ -1,5 +1,3 @@
-# Advanced
-
 ## Writing custom segment handler
 
 The following list contains examples of custom segments:
