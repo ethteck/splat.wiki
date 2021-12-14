@@ -1,5 +1,3 @@
-# splat
-
 ### What is splat?
 
 **splat** is a binary splitting tool, written in Python.
