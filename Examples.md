@@ -1,5 +1,3 @@
-# Examples
-
 The following is a list of projects known to be using **splat** along with the compilers used:
 
 ## N64 Projects
