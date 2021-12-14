@@ -1,5 +1,3 @@
-# Segments
-
 The configuration file for splat consists of a number of well-defined segments.
 
 More complex segment types must be defined as a dictionary, the simpler ones can be defined as a list.
