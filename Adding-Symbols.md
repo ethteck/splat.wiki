@@ -26,7 +26,7 @@ An optional `key:pair` list of settings, note that each option should be separat
 
 ### type
 
-Override splat's automatic type detection, possible values are `symbol`, `function` or `jtbl`. 
+Override splat's automatic type detection, possible values are `symbol`, `function`, `jtbl` or `label`. 
 **Example:**
 ```ini
 minFrameSize = 0x80241D08; // type:symbol
