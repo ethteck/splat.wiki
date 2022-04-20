@@ -1,4 +1,4 @@
-The configuration file for splat consists of a number of well-defined segments.
+The configuration file for **splat** consists of a number of well-defined segments.
 
 More complex segment types must be defined as a dictionary, the simpler ones can be defined as a list.
 
@@ -12,7 +12,8 @@ Segments designated Assembly, `asm`, will be disassembled via Capstone and then 
 
 ```yaml
 # as list
-- [0xABC, asm, filepath]
+- [0xABC, asm, filepath1]
+- [0xABC, asm, dir1/filepath2]  # this will create filepath2.s inside a directory named dir1
 
 # as dictionary
 - name: filepath
