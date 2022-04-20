@@ -7,8 +7,10 @@ symbol = address; // option1:value1 option2:value2
 ```
 e.g.
 ```ini
-osInitialize = 0x801378C0;
+osInitialize = 0x801378C0; // type:function
 ```
+
+:information_source: The file used can be overridden via the `symbol_addrs_path` setting in the global `options` section of the splat yaml.
 
 ## symbol
 
