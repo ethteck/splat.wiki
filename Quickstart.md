@@ -65,7 +65,7 @@ python3 -m pip install -r ./tools/splat/requirements.txt
 python3 tools/splat/create_config.py baserom.z64
 ```
 
-The `yaml` file generated will be named based upon the name of the ROM (taken from it's header). The example below is for Super Mario 64:
+The `yaml` file generated will be named based upon the name of the ROM (taken from its header). The example below is for Super Mario 64:
 
 ```yaml
 $ cat supermario64.yaml
