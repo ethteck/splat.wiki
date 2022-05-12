@@ -18,7 +18,7 @@ This is the name of the symbol and can be any valid C variable name, e.g. `myCoo
 
 ## address
 
-This is the VRAM address expressed in hexidecimal, e.g. `0x80001050`
+This is the VRAM address expressed in hexadecimal, e.g. `0x80001050`
 
 ## options
 
