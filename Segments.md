@@ -1,6 +1,8 @@
 The configuration file for **splat** consists of a number of well-defined segments.
 
-More complex segment types must be defined as a dictionary, the simpler ones can be defined as a list.
+Most segments can be defined as a dictionary or a list, but the list syntax is only suitable for very simple cases and doesn't allow for specifying most of the options a segment type has to offer.
+
+Splat segments' behavior generally falls under two categories: extraction and linking. Some segments will only do extraction, some will only do linking, some both, and some neither. Generally, segments both will describe extraction and linking behavior. Additionally, a segment type whose name starts with a dot (.) will only focus on linking. 
 
 ## `asm`
 
