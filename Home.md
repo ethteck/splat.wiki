@@ -4,7 +4,7 @@
 
 It is the spiritual success to n64split, originally written to handle N64 ROMs, it also has limited support for PSX binaries.
 
-Code disassembly is handled via [Capstone](https://www.capstone-engine.org/).
+Code disassembly is handled via [spimdisasm](https://github.com/Decompollaborate/spimdisasm/).
 
 There are a number of asset types built-in (e.g. various image formats, N64 Vtx data, etc) and it is straightforward to add your own data parser if required.
 
