@@ -75,7 +75,7 @@ cache_path: path/to/splat/cache
 
 
 ### compiler
-Compiler used to build the binary. Acceptable values are `IDO`, `GCC` and `SN64`. Note that if you are working on a game that was built using KMC GCC, use the IDO option and [this](https://github.com/farisawan-2000/asm-processor.git) fork of `asm-processor`.
+Compiler used to build the binary. Acceptable values are `IDO`, `GCC` and `SN64`.
 
 #### Usage
 ```yaml
