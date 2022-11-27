@@ -143,7 +143,7 @@ endianess: little
 ```
 
 #### Default
-If platform is PSX, `little`, otherwise `big`
+If platform is `psx`, `little`, otherwise `big`
 
 
 ### extensions_path
@@ -207,15 +207,19 @@ linker_symbol_header_path: path/to/linker_symbol_header
 ```
 
 ### platform
-The target platform for the binary. Options are `N64`, and `PSX`.
+The target platform for the binary. Options are 
+- `n64` (Nintendo 64)
+- `psx` (PlayStation 1)
+- `ps2` (PlayStation 2)
+- `gc` (GameCube)
 
 #### Usage
 ```yaml
-platform: PSX
+platform: psx
 ```
 
 #### Default
-`N64`
+`n64`
 
 
 ### src_path
