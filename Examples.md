@@ -1,7 +1,7 @@
 The following is a list of projects known to be using **splat** along with the compilers used:
 
 ## N64 Projects
-- [Aidyn Chronicles](https://github.com/blackgamma7/Aidyn) `unknown (does not build source)`
+- [Aidyn Chronicles](https://github.com/blackgamma7/Aidyn) `unknown` (does not build source)
 - [Banjo Kazooie](https://gitlab.com/banjo.decomp/banjo-kazooie) `ido5.3`
 - [Conker's Bad Fur Day](https://github.com/mkst/conker) `ido5.3`
 - [Dinosaur Planet](https://github.com/zestydevy/dinosaur-planet) `ido5.3`
@@ -12,7 +12,7 @@ The following is a list of projects known to be using **splat** along with the c
 - [Paper Mario](https://github.com/pmret/papermario) `gcc2.8.1`
 - [Pokemon Snap](https://github.com/ethteck/pokemonsnap) `ido7.1`
 - [Pokemon Stadium](https://github.com/ethteck/pokemonstadium) `ido7.1`
-- [Rocket Robot on Wheels](https://github.com/RocketRet/Rocket-Robot-On-Wheels) `custom gcc2.8`
+- [Rocket Robot on Wheels](https://github.com/RocketRet/Rocket-Robot-On-Wheels) `SN64 (build 970404)`
 - [Space Station Silicon Valley](https://github.com/mkst/sssv) `ido5.3`
 - [Turok 3](https://github.com/drahsid/turok3) `psyq gcc2.8.0`
 
