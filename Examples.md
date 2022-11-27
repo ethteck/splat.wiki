@@ -5,7 +5,7 @@ The following is a list of projects known to be using **splat** along with the c
 - [Banjo Kazooie](https://gitlab.com/banjo.decomp/banjo-kazooie) `ido5.3`
 - [Conker's Bad Fur Day](https://github.com/mkst/conker) `ido5.3`
 - [Dinosaur Planet](https://github.com/zestydevy/dinosaur-planet) `ido5.3`
-- [Gauntlet Legends](https://github.com/Drahsid/gauntlet-legends) `kmc gcc2.7.2`
+- [Gauntlet Legends](https://github.com/Drahsid/gauntlet-legends) `kmc gcc2.7.2` (uses old KMC GCC wrapper - do not use for reference)
 - [Mario Party 3](https://github.com/PartyPlanner64/mp3) `gcc2.7.2 TBD`
 - [Mischief Makers](https://github.com/Drahsid/mischief-makers) `ido5.3`
 - [Neon Genesis Evangelion 64](https://github.com/farisawan-2000/evangelion) `kmc gcc2.7.2`
