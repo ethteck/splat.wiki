@@ -218,10 +218,6 @@ The target platform for the binary. Options are
 platform: psx
 ```
 
-#### Default
-`n64`
-
-
 ### src_path
 Path to split `.c` files.
 
