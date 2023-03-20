@@ -7,7 +7,7 @@ symbol = address; // option1:value1 option2:value2
 ```
 e.g.
 ```ini
-osInitialize = 0x801378C0; // type:function
+osInitialize = 0x801378C0; // type:func
 ```
 
 :information_source: The file used can be overridden via the `symbol_addrs_path` setting in the global `options` section of the splat yaml.
@@ -26,7 +26,7 @@ An optional `key:pair` list of settings, note that each option should be separat
 
 ### type
 
-Override splat's automatic type detection, possible values are `symbol`, `function`, `jtbl` or `label`. 
+Override splat's automatic type detection, possible values are `symbol`, `func`, `jtbl` or `label`. 
 **Example:**
 ```ini
 minFrameSize = 0x80241D08; // type:symbol
@@ -47,7 +47,7 @@ The ROM offset for the symbol, useful (potentially mandatory) for symbols in ove
 
 **Example:**
 ```ini
-create_particle_effect = 0x802D5F4C; // type:function rom:0x6E75FC
+create_particle_effect = 0x802D5F4C; // type:func rom:0x6E75FC
 ```
 
 ### dead
