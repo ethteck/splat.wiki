@@ -38,6 +38,9 @@ Override splat's automatic type detection, possible values are:
 - `f32`, `Vec3f`: To specify data/rodata to be disassembled as `.float`s
 - `f64`: To specify data/rodata to be disassembled as `.double`s
 - `asciz`, `char*`, `char`: C strings (disassembled as `.asciz`)
+- Any custom type starting with a capital letter (will default to `.word`s)
+
+Any other type will produce an error.
 
 **Example:**
 ```ini
