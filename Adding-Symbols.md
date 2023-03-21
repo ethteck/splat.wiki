@@ -26,10 +26,22 @@ An optional `key:pair` list of settings, note that each option should be separat
 
 ### type
 
-Override splat's automatic type detection, possible values are `symbol`, `func`, `jtbl` or `label`. 
+Override splat's automatic type detection, possible values are:
+- `func`: Functions
+- `jtbl`: Jumptables
+- `jtbl_label`: Jumptables labels (inside functions)
+- `label`: Branch labels (inside functions)
+- `s8`, `u8`: To specify data/rodata to be disassembled as `.byte`s
+- `s16`, `u16`: To specify data/rodata to be disassembled as `.short`s
+- `s32`, `u32`: To specify data/rodata to be disassembled as `.word`s (the default)
+- `s64`, `u64`: :man_shrugging: 
+- `f32`, `Vec3f`: To specify data/rodata to be disassembled as `.float`s
+- `f64`: To specify data/rodata to be disassembled as `.double`s
+- `asciz`, `char*`, `char`: C strings (disassembled as `.asciz`)
+
 **Example:**
 ```ini
-minFrameSize = 0x80241D08; // type:symbol
+minFrameSize = 0x80241D08; // type:s32
 ```
 
 ### size
