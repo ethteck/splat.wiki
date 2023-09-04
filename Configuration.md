@@ -293,6 +293,7 @@ elf_section_list_path: path/to/elf_sections
 
 
 ### subalign
+
 Sub-alignment (in bytes) of sections.
 
 #### Usage
@@ -305,6 +306,7 @@ subalign: 4
 
 
 ### auto_all_sections
+
 When set to `True`, will automatically add `all_` types into every `group`. This is only done for a section in a group if no other manual declarations for that section exist. For example, if you have 30 `.c` files in a `group` and a `.data` segment later on for one of them, `auto_all_sections` will *not* interfere with the `.data` subsegment. If you remove this `.data` subsegment, **splat** will use `auto_all_sections` to implicitly add `.data` subsegments for all of your code objects behind the scenes.
 
 This feature is again particularly helpful for [.bss](https://en.wikipedia.org/wiki/.bss) support, as it will create `bss` linker entries for every file in your project (assuming you don't have any manual .bss subsegments) - this eliminates the need to create dummy `bss` subsegments just for the sake of configuring the linker script.
@@ -319,18 +321,22 @@ auto_all_sections: True
 
 
 ### ld_script_path
+
 Path to output ld script.
 
 #### Usage
+
 ```yaml
 ld_script_path: path/to/ld/script.ld
 ```
 
 #### Default
+
 `{basename}.ld`
 
 
 ### ld_symbol_header_path
+
 Path to output a header containing linker symbols.
 
 #### Usage
@@ -338,10 +344,181 @@ Path to output a header containing linker symbols.
 ld_symbol_header_path: path/to/linker_symbol_header
 ```
 
+### ld_discard_section
+
+Determines whether to add a discard section to the linker script
+
+### ld_section_labels
+
+Determines the list of section labels that are to be added to the linker script
+
+### ld_wildcard_sections
+
+Determines whether to add wildcards for section linking in the linker script (.rodata* for example)
+
+### ld_use_follows
+
+Determines whether to use "follows" settings to determine locations of overlays in the linker script.
+If disabled, this effectively ignores "follows" directives in the yaml.
+
+### segment_end_before_align
+
+If enabled, the end symbol for each segment will be placed before the alignment directive for the segment
+
+### segment_symbols_style
+
+Controls the style of the auto-generated segment symbols in the linker script.
+
+Possible values:
+- splat
+- makerom
+
+
+### ld_rom_start
+
+Specifies the starting offset for rom address symbols in the linker script.
+
+
+## C file options
+
+### create_c_files
+
+Determines whether to create new c files if they don't exist
+
+### auto_decompile_empty_functions
+
+Determines whether to "auto-decompile" empty functions
+
+### do_c_func_detection
+
+Determines whether to detect matched/unmatched functions in existing c files so we can avoid creating `.s` files for already-decompiled functions.
+
+### c_newline
+
+Determines the newline char(s) to be used in c files
+
+
+## (Dis)assembly-related options
+
+### symbol_name_format
+
+Determine the format that symbols should be named by default
+
+### symbol_name_format_no_rom
+
+Same as `symbol_name_format` but for symbols with no rom address
+
+### find_file_boundaries
+
+Determines whether to detect and hint to the user about likely file splits when disassembling
+
+### pair_rodata_to_text
+
+Determines whether to detect and hint to the user about possible rodata sections corresponding to a text section
+
+### migrate_rodata_to_functions
+
+Determines whether to attempt to automatically migrate rodata into functions
+
+### asm_inc_header
+
+Determines the header to be used in every asm file that's included from c files
+
+### asm_function_macro
+
+Determines the macro used to declare functions in asm files
+
+### asm_function_alt_macro
+
+Determines the macro used to declare symbols in the middle of functions in asm files (which may be alternative entries)
+
+### asm_jtbl_label_macro
+
+Determines the macro used to declare jumptable labels in asm files
+
+### asm_data_macro
+
+Determines the macro used to declare data symbols in asm files
+
+### asm_end_label
+
+Determines the macro used at the end of a function, such as endlabel or .end
+
+### asm_emit_size_directive
+
+Toggles the .size directive emitted by the disassembler
+
+### include_macro_inc
+
+Determines including the macro.inc file on non-migrated rodata variables
+
+### mnemonic_ljust
+
+Determines the number of characters to left align before the instruction
+
+### rom_address_padding
+
+Determines whether to pad the rom address
+
+### mips_abi_gpr
+
+Determines which ABI names to use for general purpose registers
+
+### mips_abi_float_regs
+
+Determines which ABI names to use for floating point registers.
+
+Valid values:
+- numeric
+- o32
+- n32
+- n64
+
+`o32`` is highly recommended, as it provides logically named registers for floating point instructions.
+For more info, see https://gist.github.com/EllipticEllipsis/27eef11205c7a59d8ea85632bc49224d
+
+### add_set_gp_64
+
+Determines whether to add ".set gp=64" to asm/hasm files
+
+### create_asm_dependencies
+
+Generate `.asmproc.d` dependency files for each C file which still reference functions in assembly files
+
+### string_encoding
+
+Global option for rodata string encoding. This can be overriden per segment
+
+### data_string_encoding
+
+Global option for data string encoding. This can be overriden per segment
+
+### rodata_string_guesser_level
+
+Global option for the rodata string guesser. 0 disables the guesser completely.
+
+### data_string_guesser_level
+
+Global option for the data string guesser. 0 disables the guesser completely.
+
+### allow_data_addends
+
+Global option for allowing data symbols using addends on symbol references. It can be overriden per symbol
+
+### disasm_unknown
+
+Tells the disassembler to try disassembling functions with unknown instructions instead of falling back to disassembling as raw data
+
+### detect_redundant_function_end
+
+Tries to detect redundant and unreferenced functions ends and merge them together. This option is ignored if the compiler is not set to IDO.
+
+### disassemble_all
+
+Don't skip disassembling already matched functions and migrated sections
 
 
 ## N64-specific options
-
 
 ### header_encoding
 
@@ -351,6 +528,36 @@ Used to specify what encoding should be used used when parsing the N64 ROM heade
 
 `ASCII`
 
+
+### gfx_ucode
+
+Determines the type gfx ucode (used by gfx segments)
+
+Valid options are:
+- f3d
+- f3db
+- f3dex
+- f3dexb
+- f3dex2
+
+### libultra_symbols
+
+Use named libultra symbols by default. Those will need to be added to a linker script manually by the user
+
+### ique_symbols
+
+Use named libultra symbols by default. Those will need to be added to a linker script manually by the user
+
+### hardware_regs
+
+Use named hardware register symbols by default. Those will need to be added to a linker script manually by the user
+
+
+## Gamecube-specific options
+
+### filesystem_path
+
+Path where the iso's filesystem will be extracted to
 
 ## Compiler-specific options
 
