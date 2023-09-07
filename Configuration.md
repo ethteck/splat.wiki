@@ -307,18 +307,7 @@ subalign: 4
 
 ### auto_all_sections
 
-When set to `True`, will automatically add `all_` types into every `group`. This is only done for a section in a group if no other manual declarations for that section exist. For example, if you have 30 `.c` files in a `group` and a `.data` segment later on for one of them, `auto_all_sections` will *not* interfere with the `.data` subsegment. If you remove this `.data` subsegment, **splat** will use `auto_all_sections` to implicitly add `.data` subsegments for all of your code objects behind the scenes.
-
-This feature is again particularly helpful for [.bss](https://en.wikipedia.org/wiki/.bss) support, as it will create `bss` linker entries for every file in your project (assuming you don't have any manual .bss subsegments) - this eliminates the need to create dummy `bss` subsegments just for the sake of configuring the linker script.
-
-#### Usage
-```yaml
-auto_all_sections: True
-```
-
-#### Default
-`True`
-
+TODO
 
 ### ld_script_path
 
