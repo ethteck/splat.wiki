@@ -27,6 +27,10 @@ Path to target binary.
 target_path: path/to/target/binary
 ```
 
+### elf_path
+
+Path to the final elf target
+
 #### Default
 Path to the binary that was used as the input to `create_config.py`
 
@@ -349,6 +353,26 @@ Determines whether to add wildcards for section linking in the linker script (.r
 
 Determines whether to use "follows" settings to determine locations of overlays in the linker script.
 If disabled, this effectively ignores "follows" directives in the yaml.
+
+### ld_partial_linking
+
+Change linker script generation to allow partially linking segments. Requires both `ld_partial_scripts_path` and `ld_partial_build_segments_path` to be set.
+
+### ld_partial_scripts_path
+
+Folder were each intermediary linker script will be written to.
+
+### ld_partial_build_segments_path
+
+Folder where the built partially linked segments will be placed by the build system.
+
+### ld_dependencies
+
+Generate a dependency file for every linker script generated. Dependency files will have the same path and name as the corresponding linker script, but changing the extension to `.d`. Requires `elf_path` to be set.
+
+### ld_legacy_generation
+
+Legacy linker script generation does not impose the section_order specified in the yaml options or per-segment options.
 
 ### segment_end_before_align
 
